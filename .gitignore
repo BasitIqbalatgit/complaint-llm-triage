@@ -1,0 +1,112 @@
+# Part B — LLM Complaint Triage
+#
+# Self-contained: this does not rely on the repository-root .gitignore, so the
+# part stays correct if it is ever cloned or moved on its own.
+
+# ==================================================================== SECRETS ==
+# .env holds GROQ_API_KEY. Nothing here is recoverable if it leaks, so it comes
+# first and is matched several ways.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.json
+
+# ============================================================ VIRTUAL ENVIRONMENTS
+# .venv is ~157 MB. Committing it is the single easiest way to make a repository
+# unusable, and it is machine-specific besides.
+.venv/
+venv/
+env/
+ENV/
+.python-version
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ===================================================================== PYTHON ==
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Build and install artefacts. `pip install -e .` leaves an egg-info directory
+# and, depending on the setuptools version, a build/ tree.
+build/
+dist/
+*.egg-info/
+*.egg-link
+.eggs/
+sdist/
+wheels/
+MANIFEST
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# ==================================================================== OS / IDE ==
+.DS_Store
+.AppleDouble
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.swo
+*~
+
+# ==================================================== WHAT IS COMMITTED, AND WHY ==
+# Three things a reviewer needs are deliberately NOT ignored. Each is small, and
+# each is either impossible or expensive to regenerate.
+#
+#   data/complaints-*.csv      ~1.2 MB. The brief permits "seed data or download
+#                              instructions", and shipping the actual slice is the
+#                              stronger option: it makes every number reproducible
+#                              without depending on the CFPB export UI returning
+#                              the same rows on a later date.
+#
+#   outputs/                   ~60 KB. Without a GROQ_API_KEY a reviewer cannot run
+#                              the pipeline at all, so the committed run is the only
+#                              evidence for the figures in the README. Regenerating
+#                              it also costs real API quota.
+#
+#   eval/                      ~136 KB. The hand-labelled gold set is the one
+#                              artefact in Part B that no model produced. Every
+#                              accuracy number depends on it and it cannot be
+#                              recreated by running code.
+#
+# The negations below are defensive: nothing above excludes these paths today,
+# but they keep a future broad rule from silently dropping the deliverable.
+!data/complaints-*.csv
+!outputs/triage_results.jsonl
+!outputs/triage_results.csv
+!outputs/evaluation_report.json
+!eval/complaint_triage_human_eval_sample.csv
+!eval/labeled_sample.csv
+
+# Scratch and per-experiment run artefacts are not part of the deliverable.
+outputs/*_scratch.*
+outputs/tmp_*
+outputs/*.log
+outputs/*.bak
+data/*.zip
+data/raw/
+
+# Local backups
+*.bak
+*.orig
+*.rej
